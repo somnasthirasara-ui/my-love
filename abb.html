@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From My Heart ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+
+body{
+  min-height:100vh;
+  font-family:'Montserrat',sans-serif;
+  background:#0a001f;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+
+.bg-video{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.6) blur(1px);
+  z-index:-2;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,rgba(180,80,255,.35),rgba(0,0,0,.9));
+  z-index:-1;
+}
+
+
+.container{
+  max-width:900px;
+  width:100%;
+  padding:30px;
+  background:rgba(25,5,50,.75);
+  border-radius:24px;
+  box-shadow:0 0 60px rgba(180,80,255,.4);
+  animation:fadeIn 1.2s ease;
+  text-align:center;
+}
+
+
+.title{
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(2.8rem,5vw,4.8rem);
+  color:#ff7ac8;
+  text-shadow:0 0 25px #ff7ac8;
+}
+.signature{
+  font-family:'Great Vibes',cursive;
+  font-size:1.5rem;
+  color:#ffd1ef;
+  text-align:right;
+  margin-bottom:10px;
+}
+
+
+.tulip{
+  font-size:3rem;
+  margin:15px 0;
+  animation:float 4s ease-in-out infinite;
+}
+.glow-heart{
+  font-size:2.5rem;
+  margin:20px 0;
+  animation:glow 3s infinite;
+}
+
+
+.heart-img{
+  width:260px;
+  height:260px;
+  object-fit:cover;
+  clip-path:polygon(
+    28% 0%,50% 18%,72% 0%,92% 12%,
+    96% 36%,82% 70%,50% 100%,18% 70%,
+    4% 36%,8% 12%
+  );
+  box-shadow:0 0 35px #ff7ac8;
+  margin:20px auto 35px;
+  animation:pulse 4s infinite;
+}
+
+
+.wrap{
+  display:flex;
+  perspective:1200px;
+  margin-top:30px;
+  gap:0;
+}
+
+.overlay{
+  width:35%;
+  padding:25px;
+  background:linear-gradient(180deg,#7a00ff,#3a0477);
+  color:white;
+  border-radius:12px 0 0 12px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+}
+
+.overlay h2{
+  font-family:'Viner Hand',cursive;
+  font-size:2.2rem;
+  margin-bottom:10px;
+}
+
+.overlay p{font-style:italic;}
+
+
+.book{
+  width:65%;
+  position:relative;
+  perspective:1400px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+}
+
+.page.front{
+  background: repeating-linear-gradient(to bottom,#fff,#fff 26px,#f3ecff 27px);
+  color:#2a2a2a;
+  font-family:'Great Vibes',cursive;
+  font-size:1.3rem;
+  line-height:1.7;
+  backface-visibility:hidden;
+  transform-origin:left;
+  transition: transform 1s ease;
+  border-radius:0 12px 12px 0;
+  padding:35px 40px;
+  min-height:100%;
+}
+
+.page.back{
+  position:absolute;
+  inset:0;
+  background: repeating-linear-gradient(to bottom,#fff,#fff 26px,#f3ecff 27px);
+  color:#2a2a2a;
+  font-family:'Great Vibes',cursive;
+  font-size:1.3rem;
+  line-height:1.7;
+  backface-visibility:hidden;
+  transform-origin:left;
+  transition: transform 1s ease;
+  border-radius:0 12px 12px 0;
+  padding:35px 40px;
+  transform: rotateY(180deg);
+}
+
+/* Flip effect */
+.book:hover .front{
+  transform: rotateY(-180deg);
+}
+
+.book:hover .back{
+  transform: rotateY(0deg);
+}
+
+
+.svg-heart{
+  width: 50px;
+  margin: 30px auto 0;
+  fill: #ff5db1;
+  filter: drop-shadow(0 0 10px rgba(255, 93, 177, 0.8));
+  animation: heartbeat 1.2s infinite;
+  display:block;
+}
+
+
+.spicy{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  font-size:1.6rem;
+  animation:wiggle 2s infinite;
+}
+
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(30px)}to{opacity:1}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes glow{50%{text-shadow:0 0 30px #fff}}
+@keyframes heartbeat{0%,100%{transform:scale(1);}25%{transform:scale(1.2);}50%{transform:scale(1);}75%{transform:scale(1.2);}}
+@keyframes wiggle{0%,100%{transform:rotate(0deg);}25%{transform:rotate(8deg);}50%{transform:rotate(-8deg);}75%{transform:rotate(4deg);}}
+
+
+@media(max-width:768px){
+  .wrap{flex-direction:column}
+  .overlay,.book{width:100%}
+  .overlay{border-radius:12px 12px 0 0;}
+  .page.front, .page.back{border-radius:0 0 12px 12px;}
+}
+
+a{
+  display:inline-block;
+  z-index:5;
+}
+
+.heart-img{
+  cursor:pointer;
+}
+
+.petals{
+  position:absolute;
+  top:-10%;
+  left:0;
+  width:100%;
+  text-align:center;
+  font-size:2rem;
+  opacity:2.6;
+  animation:fall 18s linear infinite;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10%)}
+  100%{transform:translateY(120%)}
+}
+
+#secretMessage{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Great Vibes',cursive;
+  font-size:2.5rem;
+  color:#ffd1ef;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 0.8s ease;
+  z-index:999;
+}
+
+#secretMessage.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+</style>
+</head>
+<div id="secretMessage">
+  <p>💖 This heart beats only for you 💖 <br>💖 I Love You Patiyooo... 😘💕</p>
+</div>
+
+
+<body>
+
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="https://v.ftcdn.net/05/56/71/06/700_F_556710672_GOnkKg6uLUyPGmx1uzj1qd6hMk5IOaKe_ST.mp4">
+</video>
+
+<div class="container">
+  <h1 class="title">This Is For You!</h1>
+  <p class="signature">— My Chamoo ☺️💌✨</p>
+
+  <div class="tulip">🌷</div>
+<a href="https://example.com" target="_blank">
+  <img src="https://i.imgur.com/Ld37b6x.jpeg" class="heart-img" alt="heart">
+</a>
+
+
+
+
+  <div class="glow-heart">💜</div>
+
+  
+  <section class="wrap">
+    <div class="overlay">
+      <h2>A Special Note</h2><br><br><br><br>
+      <p>This is not a promise.<br>This is my truth.</p>
+    </div>
+    <div class="book">
+      <div class="page front">
+        <p>I never loved you halfway.</p>
+        <p>Even in silence, my heart chose you.</p>
+        <p>Distance didn’t change my truth — it taught patience.</p>
+        <p>Still does… always will.</p>
+        <p>💗 Forever.</p>
+      </div>
+      <div class="page back">
+        <p>And I’ll keep loving you, always.</p>
+        <p>This page is ours. 💌</p>
+        <p>Chamooo....💕</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <svg class="svg-heart" viewBox="0 0 24 24">
+    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5
+             2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09
+             C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5
+             c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+  </svg>
+
+  <div class="spicy">🌶️</div>
+  <div class="petals">🌸 🌷 🌸 🌷 🌸</div>
+
+</div>
+
+<script>
+
+const heartLink = document.querySelector(".heart-img");
+const secret = document.getElementById("secretMessage");
+
+heartLink.addEventListener("click", e => {
+  e.preventDefault(); // stops link temporarily
+  secret.classList.add("show");
+});
+
+secret.addEventListener("click", () => {
+  secret.classList.remove("show");
+});
+
+
+// Optional: 3D effect on mouse hover over notebook
+const book = document.querySelector(".book");
+book.addEventListener("mousemove", e => {
+  const r = book.getBoundingClientRect();
+  const x = ((e.clientX - r.left)/r.width - 0.5)*20; // rotate max 10deg
+  const y = ((e.clientY - r.top)/r.height - 0.5)*20;
+  book.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`;
+});
+book.addEventListener("mouseleave", () => {
+  book.style.transform = `rotateY(0deg) rotateX(0deg)`;
+});
+</script>
+
+</body>
+</html>
